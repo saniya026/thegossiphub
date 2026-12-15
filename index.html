@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Playfair+Display:ital,wght@1,400..900&family=Poppins:wght@800&display=swap" />
 
   <link rel="stylesheet" href="css/style.css" />
-  <script src="js/script.js" defer></script>
+  <script src="JS/script.js" defer></script>
 </head>
 <body data-page="home">
 
@@ -96,6 +96,7 @@
           <span class="flex items-baseline gap-2 font-serif text-sm italic text-peach/90">spilling the tea… <span id="intro-pct" class="font-sans text-xs not-italic tabular-nums text-cream/70">0%</span></span>
           <span class="h-[3px] w-32 overflow-hidden rounded-full bg-cream/15 sm:w-40"><span id="intro-bar" class="block h-full origin-left rounded-full bg-terra" style="transform:scaleX(0)"></span></span>
         </div>
+        <button id="intro-skip" type="button" class="intro-skip shrink-0 rounded-full border border-cream/30 px-4 py-2 text-sm text-cream/80 transition-colors hover:bg-cream hover:text-espresso">Skip intro</button>
       </div>
     </div>
   </div>
@@ -306,5 +307,19 @@
   <div id="product-panel"></div>
   <div id="cart-drawer"></div>
   <div id="toast-root" class="pointer-events-none fixed inset-x-0 top-[84px] z-[95] sm:bottom-5 sm:top-auto flex justify-center px-4" aria-live="polite"></div>
+
+  <!-- Intro safety: agar script.js kabhi fail bhi ho, to Intro 4 sec me khud hat jayega -->
+  <script>
+  setTimeout(function() {
+    var intro = document.getElementById('gh-intro');
+    if (intro) { intro.style.transition = 'opacity 0.5s'; intro.style.opacity = '0'; setTimeout(function() { intro.remove(); }, 500); }
+    document.documentElement.style.overflow = '';
+  }, 4000);
+  document.getElementById('intro-skip')?.addEventListener('click', function() {
+    var intro = document.getElementById('gh-intro');
+    if (intro) intro.remove();
+    document.documentElement.style.overflow = '';
+  });
+  </script>
 </body>
 </html>
