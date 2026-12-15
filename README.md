@@ -8,8 +8,8 @@
 - **HTML5** – Website structure
 - **CSS3** – Styling and responsive layouts
 - **JavaScript (ES6+)** – Interactive functionality
-- **GSAP** – Smooth animations (if used)
-- **Three.js** – 3D visual effects (if used)
+- **GSAP** – Smooth animations 
+- **Three.js** – 3D visual effects 
 
 ## ✨ Features
 
